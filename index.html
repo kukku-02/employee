@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body style="background-color: rgb(165, 249, 221);">
+    <div>
+        <h1 class="text-center text-success m-5">Employee List</h1>
+    </div>
+
+
+    <div class="row">
+        <div class="col-4"></div>
+        <div class="col-4" >
+            <div>
+        <input id="empname" type="text" placeholder="Enter Name" style="border-radius: 10px;width: 100%;height: 40px;" class="form-control ">
+        <br>
+        <input id="empphone" type="text" placeholder="Enter Phone Number" style="border-radius: 10px;width: 100%;height: 40px;" class="form-control ">
+        <br>
+        <div class="text-center">
+            <button onclick="addemployee()" type="button" class="btn btn-success">Add Employee</button>
+        </div>
+    </div>
+    <br> <br>
+
+    <ul style="  list-style-type: none; " id="employeelist">
+
+    </ul>
+        </div>
+        <div class="col-4"></div>
+    </div>
+
+    <script>
+
+        function addemployee() {
+      let name = document.getElementById('empname').value.trim();
+      let phone = document.getElementById('empphone').value.trim();
+
+      if (name === '' || phone === '') {
+        alert('Enter Both Fields');
+        return;
+      }
+
+      let li = document.createElement('li');
+      li.innerHTML = `
+        <div class="d-flex justify-content-between  ">
+                    <span>
+                        <span class="empname">${name}</span> : 
+                        <span class="empphone">${phone}</span>
+                    </span>
+                    <div>
+            <i onclick="edittask(this)" class="fa-solid fa-pen text-primary me-3" style="cursor:pointer"></i>
+            <i onclick="deletetask(this)" class="fa-solid fa-trash text-danger" style="cursor:pointer"></i>     
+        </div>`;
+
+      document.getElementById('employeelist').appendChild(li);
+      document.getElementById('empname').value = '';
+      document.getElementById('empphone').value = '';
+    }
+
+    // function edittask(emt){
+    //     let li=emt.parentNode;
+    //     console.log(li);
+
+    // //      let fulltext = li.childNodes[0].textContent.trim();
+    // // let [oldname, oldphone] = fulltext.split(" : ");
+
+
+    // //     let newname=prompt("Edit Name",oldname);
+    // //     let newphone=prompt("Edit Phone Number",oldphone);
+
+    //      let oldname=li.childNodes[0].textContent.trim();
+    //         let newname=prompt("Edit Name",oldname)
+
+    //      let oldphone=li.childNodes[].textContent.trim();
+    //         let newphone=prompt("Edit Phone Number",oldphone)
+
+    //     if (newname !== null && newname.trim() !== "" && newphone !== null && newphone.trim() !== "") {
+    //     li.childNodes[2].textContent = newname + " : " + newphone;
+    // }
+    // }
+
+function edittask(emt) {
+  let li = emt.closest("li");
+  let span = li.querySelector("span");
+
+  let oldText = span.textContent.trim();
+  let newText = prompt("Edit Name and Phone:", oldText);
+
+  if (newText !== null && newText.trim() !== "") {
+    span.textContent = newText.trim();
+  }
+}
+
+
+        
+function deletetask(emt) {
+    emt.closest("li").remove();
+}
+
+
+    </script>
+    
+</body>
+</html>
